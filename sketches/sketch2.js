@@ -65,6 +65,12 @@ function setup() {
 function draw() {
 	background(0);
 	noStroke();
+  // Calculate the coordinates.
+  let x = 30 * cos(frameCount * 0.1) + 50;
+  let y = 10 * sin(frameCount * 0.2) + 50;
+
+  // Draw the point.
+  point(x, y);
 	
 	// Trim end of trail.
 	trail.push([mouseX, mouseY]);
