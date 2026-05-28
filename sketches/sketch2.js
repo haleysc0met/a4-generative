@@ -5,7 +5,7 @@
 function Particle(x, y, vx, vy) {
 	this.pos = new p5.Vector(x, y);
 	this.vel = new p5.Vector(vx, vy);
-	this.vel.mult(random(1));
+	this.vel.mult(random(10));
 	this.vel.rotate(radians(random(-25, 25)));
 	this.mass = random(1, 20);
 	this.airDrag = random(0.92, 0.98);
@@ -153,7 +153,7 @@ function serializeSketch() {
 	for (let i = 0; i < particles.length; i++) {
 		data.particles.push(
 			map(particles[i].pos.x, 0, width, 0.0, 1.0), 
-			map(particles[i].pos.y, 0, height, 1.0, 0.0),
+			map(particles[i].pos.y, 0, height, 2.0, 0.0),
 			particles[i].mass * particles[i].vel.mag() / 100)
 
 		let itsColor = colorScheme[particles[i].colorIndex];
