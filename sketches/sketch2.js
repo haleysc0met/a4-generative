@@ -94,7 +94,7 @@ function draw() {
 	if (trail.length > 1 && particles.length < MAX_PARTICLE_COUNT) {
 		let mouse = new p5.Vector(mouseX, mouseY);
 		mouse.sub(pmouseX, pmouseY);
-		if (mouse.mag() > 10) {
+		if (mouse.mag() > 1) {
 			mouse.normalize();
 			particles.push(new Particle(pmouseX, pmouseY, mouse.x, mouse.y));
 		}
@@ -134,7 +134,7 @@ function draw() {
 			point(particles[i].pos.x, particles[i].pos.y);
 		}
 		
-		stroke(0, 255, 255);
+		stroke(0, 25, 255);
 		for (let i = 0; i < trail.length; i++) {
 			point(trail[i][0], trail[i][1]);
 		}
