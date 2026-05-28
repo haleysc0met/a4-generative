@@ -7,10 +7,10 @@ let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
-const gridCount = 4;
+const gridCount = 35;
 const friction = 0.99;
 const forceMultiplier = 0.25;
-const knifeRange = 10;
+const knifeRange = 25;
 const speedLimit = 8;
 
 const node = function (x, y, pinned) {
