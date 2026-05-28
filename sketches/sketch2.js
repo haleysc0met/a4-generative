@@ -201,7 +201,7 @@ let fragShader = `
 				if (i < trailCount) {
 					vec2 trailPos = trail[i];
 					float value = float(i) / distance(st, trailPos.xy) * 0.00015;  // Multiplier may need to be adjusted if max trail count is tweaked.
-					g += value * 0.5;
+					g += value * 0.6;
 					b += value;
 				}
 			}
