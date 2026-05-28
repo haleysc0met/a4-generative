@@ -1,14 +1,14 @@
 {
   "sketch1": {
-    "title": "source 1 title",
-    "author": "source 1 author",
-    "date": "source 1 date",
-    "source": "source 1 url"
+    "title": "cloth physics",
+    "author": "Naoki Tsutae",
+    "date": "2024-01-02",
+    "source": "https://openprocessing.org/@ntsutae/2135557"
   },
   "sketch2": {
-    "title": "source 2 title",
-    "author": "source 2 author",
-    "date": "source 2 date",
-    "source": "source 2 url"
+    "title": "Magical trail shader",
+    "author": "Jason Labbe",
+    "date": "2020-02-05",
+    "source": "https://openprocessing.org/@theRussetPotato/835887"
   }
 }
