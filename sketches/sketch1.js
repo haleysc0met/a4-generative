@@ -7,7 +7,7 @@ let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
-const gridCount = 40;
+const gridCount = 4;
 const friction = 0.99;
 const forceMultiplier = 0.25;
 const knifeRange = 10;
@@ -51,8 +51,8 @@ const link = function (node1, node2) {
   this.update = () => {
 
      // Set the noise level and scale.
-  let noiseLevel = 10;
-  let noiseScale = 0.01;
+  let noiseLevel = 50;
+  let noiseScale = 0.00;
 
   // Scale the input coordinate.
   let x = frameCount;
