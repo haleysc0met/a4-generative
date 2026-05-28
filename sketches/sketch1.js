@@ -49,8 +49,19 @@ const link = function (node1, node2) {
     );
 
   this.update = () => {
+
+     // Set the noise level and scale.
+  let noiseLevel = 10;
+  let noiseScale = 0.01;
+
+  // Scale the input coordinate.
+  let x = frameCount;
+  let nx = noiseScale * x;
+
+  // Compute the noise value.
+  let y = noiseLevel * noise(nx);
     const difference = node2.pos.copy().sub(node1.pos);
-    this.node1.pinned || this.node1.force.add(difference);
+    this.node1.pinned || this.node1.force.add(y);
     this.node2.pinned || this.node2.force.sub(difference);
   };
 };
@@ -105,6 +116,7 @@ function draw() {
   nodeArray.forEach((node) => node.show());
 
   if (keyIsPressed && (key == " " || key == "u" || key == "U")) undo();
+ 
 }
 
 function undo() {
