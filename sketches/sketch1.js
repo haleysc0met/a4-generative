@@ -9,7 +9,7 @@ function setup() {
 
 function draw() {
   background(220);
-  let nodeArray = [];
+let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
@@ -132,5 +132,6 @@ function mouseDragged() {
     return false;
   });
 }
+
 
 }
