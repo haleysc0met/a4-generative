@@ -33,6 +33,11 @@ function Particle(x, y, vx, vy) {
 		this.pos.add(this.vel);
 	}
 }
+
+
+// sketch
+const MAX_PARTICLE_COUNT = 70;
+const MAX_TRAIL_COUNT = 30;
 // shader
 let vertShader = `
 	precision highp float;
@@ -89,11 +94,7 @@ let fragShader = `
 
 			gl_FragColor = vec4(r, g, b, 1.0);
 	}
-`;
-// sketch
-const MAX_PARTICLE_COUNT = 70;
-const MAX_TRAIL_COUNT = 30;
-
+  `;
 var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
 var shaded = true;
 var theShader;
