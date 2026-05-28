@@ -2,13 +2,6 @@
 // sketch1.js — your first source sketch
 // Paste your source sketch code here and start hacking
 // =============================================
-
-function setup() {
-  createCanvas(800, 500);
-}
-
-function draw() {
-  background(220);
 let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
@@ -134,4 +127,11 @@ function mouseDragged() {
 }
 
 
+function setup() {
+  createCanvas(800, 500);
+}
+
+function draw() {
+  background(220);
+  // code for sketch 
 }
