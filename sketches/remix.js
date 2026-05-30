@@ -23,8 +23,22 @@ var shaderTexture;
 var trail = [];
 var particles = [];
 
+// function setup() {
+//   createCanvas(800, 500);
+// }
 function setup() {
-  createCanvas(800, 500);
+	pixelDensity(5);
+	
+  let canvas = createCanvas(
+		min(windowWidth, windowHeight), 
+		min(windowWidth, windowHeight), 
+		WEBGL);
+	
+	canvas.canvas.oncontextmenu = () => true;  // Removes right-click menu.
+	noCursor();
+	
+	shaderTexture = createGraphics(width, height, WEBGL);
+	shaderTexture.noStroke();
 }
 
 // ! sketch 1 nodes
@@ -76,7 +90,7 @@ function Particle(x, y, vx, vy) {
 }
 
 function draw() {
-  background(220);
+  background(0);
   // your combined code here
   background("yellow");
   stroke("black");
@@ -90,8 +104,82 @@ function draw() {
   nodeArray.forEach((node) => node.show());
 
   if (keyIsPressed && (key == " " || key == "u" || key == "U")) undo();
- 
+  // ? sketch 2
+  let x = 30 * cos(frameCount * 0.1) + 50;
+  let y = 10 * sin(frameCount * 0.2) + 50;
+
+  // Draw the point.
+  point(x, y);
+	
+	// Trim end of trail.
+	trail.push([mouseX, mouseY]);
+	
+	let removeCount = 1;
+	if (mouseIsPressed && mouseButton == CENTER) {
+		removeCount++;
+	}
+	
+	for (let i = 0; i < removeCount; i++) {
+		if (trail.length == 0) {
+			break;
+		}
+		
+		if (mouseIsPressed || trail.length > MAX_TRAIL_COUNT) {
+			trail.splice(0, 1);
+		}
+	}
+	
+	// Spawn particles.
+	if (trail.length > 1 && particles.length < MAX_PARTICLE_COUNT) {
+		let mouse = new p5.Vector(mouseX, mouseY);
+		mouse.sub(pmouseX, pmouseY);
+		if (mouse.mag() > 1) {
+			mouse.normalize();
+			particles.push(new Particle(pmouseX, pmouseY, mouse.x, mouse.y));
+		}
+	}
+	
+	translate(-width / 2, -height / 2);
+	
+	// Move and kill particles.
+	for (let i = particles.length - 1; i > -1; i--) {
+		particles[i].move();
+		if (particles[i].vel.mag() < 0.1) {
+			particles.splice(i, 1);
+		}
+	}
+	
+	if (shaded) {
+		// Display shader.
+		shaderTexture.shader(theShader);
+		
+		let data = serializeSketch();
+
+		theShader.setUniform("resolution", [width, height]);
+		theShader.setUniform("trailCount", trail.length);
+		theShader.setUniform("trail", data.trails);
+		theShader.setUniform("particleCount", particles.length);
+		theShader.setUniform("particles", data.particles);
+		theShader.setUniform("colors", data.colors);
+
+		shaderTexture.rect(0, 0, width, height);
+		texture(shaderTexture);
+		
+		rect(0, 0, width, height);
+	} else {
+		// Display points.
+		stroke(255, 200, 0);
+		for (let i = 0; i < particles.length; i++) {
+			point(particles[i].pos.x, particles[i].pos.y);
+		}
+		
+		stroke(0, 25, 255);
+		for (let i = 0; i < trail.length; i++) {
+			point(trail[i][0], trail[i][1]);
+		}
+	}
 }
+ 
 
 function serializeSketch() {
 	data = {"trails": [], "particles": [], "colors": []};
