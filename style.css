@@ -66,3 +66,9 @@ nav a:hover {
 #credits a:hover {
   color: #eee;
 }
+
+#container {
+display: flex;
+align-items: end;
+font-size: 15px;
+}

@@ -52,7 +52,7 @@ const link = function (node1, node2) {
 
      // Set the noise level and scale.
   let noiseLevel = 50;
-  let noiseScale = 0.00;
+  let noiseScale = 0.20;
 
   // Scale the input coordinate.
   let x = frameCount;
