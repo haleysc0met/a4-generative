@@ -11,7 +11,7 @@ const gridCount = 35;
 const friction = 0.99;
 const forceMultiplier = 0.25;
 const knifeRange = 25;
-const speedLimit = 8;
+const speedLimit = 100;
 
 const MAX_PARTICLE_COUNT = 100;
 const MAX_TRAIL_COUNT = 30;
