@@ -96,6 +96,27 @@ function Particle(x, y, vx, vy) {
 		this.pos.add(this.vel);
 	}
 }
+// ! sketch 1 functions again
+function undo() {
+  if (!cutHistory.length) return;
+  const tail = cutHistory.pop();
+  linkArray.push(tail);
+}
+
+function mouseDragged() {
+  const mouse = createVector(mouseX, mouseY);
+
+  linkArray = linkArray.filter((link) => {
+    const middle = link.getMiddlePoint();
+    const difference = middle.copy().sub(mouse);
+    const distance = Math.hypot(difference.x, difference.y);
+
+    if (distance > knifeRange) return true;
+    cutHistory.push(link);
+    return false;
+  });
+}
+
 
 // ! sketch 1 nodes func
 const node = function (x, y, pinned) {
