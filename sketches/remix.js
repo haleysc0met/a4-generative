@@ -157,7 +157,7 @@ const link = function (node1, node2) {
   this.update = () => {
 
      // Set the noise level and scale.
-  let noiseLevel = 50;
+  let noiseLevel = 10;
   let noiseScale = 0.00;
 
   // Scale the input coordinate.
