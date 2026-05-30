@@ -23,6 +23,10 @@ var shaderTexture;
 var trail = [];
 var particles = [];
 
+function preload() {
+	theShader = new p5.Shader(this.renderer, vertShader, fragShader);
+}
+
 // function setup() {
 //   createCanvas(800, 500);
 // }
@@ -88,6 +92,60 @@ function Particle(x, y, vx, vy) {
 		this.pos.add(this.vel);
 	}
 }
+
+// ! sketch 1 nodes func
+const node = function (x, y, pinned) {
+  this.pos = createVector(x, y);
+  this.vel = createVector(0, 0);
+  this.force = createVector(0, 0);
+  this.pinned = pinned;
+
+  this.show = () => rect(this.pos.x, this.pos.y, 4);
+
+  this.update = () => {
+    if (this.pinned) return;
+    const acc = this.force.mult(forceMultiplier);
+
+    this.vel.add(acc);
+    this.vel.limit(speedLimit);
+    this.pos.add(this.vel);
+
+    this.force.mult(0);
+    this.vel.mult(friction);
+  };
+};
+
+const link = function (node1, node2) {
+  this.node1 = node1;
+  this.node2 = node2;
+
+  this.getMiddlePoint = () => this.node1.pos.copy().add(this.node2.pos).div(2);
+
+  this.show = () =>
+    line(
+      this.node1.pos.x,
+      this.node1.pos.y,
+      this.node2.pos.x,
+      this.node2.pos.y
+    );
+
+  this.update = () => {
+
+     // Set the noise level and scale.
+  let noiseLevel = 50;
+  let noiseScale = 0.00;
+
+  // Scale the input coordinate.
+  let x = frameCount;
+  let nx = noiseScale * x;
+
+  // Compute the noise value.
+  let y = noiseLevel * noise(nx);
+    const difference = node2.pos.copy().sub(node1.pos);
+    this.node1.pinned || this.node1.force.add(y);
+    this.node2.pinned || this.node2.force.sub(difference);
+  };
+};
 
 function draw() {
   background(0);
