@@ -7,7 +7,7 @@ let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
-const gridCount = 35;
+const gridCount = 100;
 const friction = 0.99;
 const forceMultiplier = 0.25;
 const knifeRange = 25;
