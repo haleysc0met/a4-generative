@@ -2,9 +2,23 @@
 // sketch2.js — your second source sketch
 // Paste your source sketch code here and start hacking
 // =============================================
+function Particle(x, y, vx, vy) {
+	this.pos = new p5.Vector(x, y);
+	this.vel = new p5.Vector(vx, vy);
+	this.vel.mult(random(10));
+	this.vel.rotate(radians(random(-30, 25)));
+	this.mass = random(1, 20);
+	this.airDrag = random(0.92, 0.98);
+	this.colorIndex = int(random(colorScheme.length));
+	
+	this.move = function() {
+		this.vel.mult(this.airDrag);
+		this.pos.add(this.vel);
+	}
+}
 
-
-  /*Magical trail shader
+  /*
+Magical trail shader
 
 Author:
   Jason Labbe
@@ -18,85 +32,12 @@ Controls:
 	- Press the right mouse button to display the underlying particle system.
 */
 
-//  particle
-function Particle(x, y, vx, vy) {
-	this.pos = new p5.Vector(x, y);
-	this.vel = new p5.Vector(vx, vy);
-	this.vel.mult(random(10));
-	this.vel.rotate(radians(random(-25, 25)));
-	this.mass = random(1, 20);
-	this.airDrag = random(0.92, 0.98);
-	this.colorIndex = int(random(colorScheme.length));
-	
-	this.move = function() {
-		this.vel.mult(this.airDrag);
-		this.pos.add(this.vel);
-	}
-}
-
-
-// sketch
+// If you get an error about max uniforms then you can decrease these 2 values :(
 const MAX_PARTICLE_COUNT = 70;
 const MAX_TRAIL_COUNT = 30;
-// shader
-let vertShader = `
-	precision highp float;
 
-	attribute vec3 aPosition;
-
-	void main() {
-		vec4 positionVec4 = vec4(aPosition, 1.0);
-		positionVec4.xy = positionVec4.xy * 2.0 - 1.0;
-		gl_Position = positionVec4;
-	}
-`;
-
-let fragShader = `
-	precision highp float;
-	
-	uniform vec2 resolution;
-	uniform int trailCount;
-	uniform vec2 trail[${MAX_TRAIL_COUNT}];
-	uniform int particleCount;
-	uniform vec3 particles[${MAX_PARTICLE_COUNT}];
-	uniform vec3 colors[${MAX_PARTICLE_COUNT}];
-
-	void main() {
-			vec2 st = gl_FragCoord.xy / resolution.xy;  // Warning! This is causing non-uniform scaling.
-
-			float r = 0.0;
-			float g = 0.0;
-			float b = 0.0;
-
-			for (int i = 0; i < ${MAX_TRAIL_COUNT}; i++) {
-				if (i < trailCount) {
-					vec2 trailPos = trail[i];
-					float value = float(i) / distance(st, trailPos.xy) * 0.00015;  // Multiplier may need to be adjusted if max trail count is tweaked.
-					g += value * 0.5;
-					b += value;
-				}
-			}
-
-			float mult = 0.00005;
-			
-			for (int i = 0; i < ${MAX_PARTICLE_COUNT}; i++) {
-				if (i < particleCount) {
-					vec3 particle = particles[i];
-					vec2 pos = particle.xy;
-					float mass = particle.z;
-					vec3 color = colors[i];
-
-					r += color.r / distance(st, pos) * mult * mass;
-					g += color.g / distance(st, pos) * mult * mass;
-					b += color.b / distance(st, pos) * mult * mass;
-				}
-			}
-
-			gl_FragColor = vec4(r, g, b, 1.0);
-	}
-  `;
 var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
-var shaded = true;
+var shaded = false;
 var theShader;
 var shaderTexture;
 var trail = [];
@@ -107,14 +48,14 @@ function preload() {
 }
 
 function setup() {
-	pixelDensity(1);
+	pixelDensity(5);
 	
   let canvas = createCanvas(
 		min(windowWidth, windowHeight), 
 		min(windowWidth, windowHeight), 
 		WEBGL);
 	
-	canvas.canvas.oncontextmenu = () => false;  // Removes right-click menu.
+	canvas.canvas.oncontextmenu = () => true;  // Removes right-click menu.
 	noCursor();
 	
 	shaderTexture = createGraphics(width, height, WEBGL);
@@ -124,6 +65,12 @@ function setup() {
 function draw() {
 	background(0);
 	noStroke();
+  // Calculate the coordinates.
+  let x = 30 * cos(frameCount * 0.1) + 50;
+  let y = 10 * sin(frameCount * 0.2) + 50;
+
+  // Draw the point.
+  point(x, y);
 	
 	// Trim end of trail.
 	trail.push([mouseX, mouseY]);
@@ -147,7 +94,7 @@ function draw() {
 	if (trail.length > 1 && particles.length < MAX_PARTICLE_COUNT) {
 		let mouse = new p5.Vector(mouseX, mouseY);
 		mouse.sub(pmouseX, pmouseY);
-		if (mouse.mag() > 10) {
+		if (mouse.mag() > 1) {
 			mouse.normalize();
 			particles.push(new Particle(pmouseX, pmouseY, mouse.x, mouse.y));
 		}
@@ -187,7 +134,7 @@ function draw() {
 			point(particles[i].pos.x, particles[i].pos.y);
 		}
 		
-		stroke(0, 255, 255);
+		stroke(0, 25, 255);
 		for (let i = 0; i < trail.length; i++) {
 			point(trail[i][0], trail[i][1]);
 		}
@@ -212,7 +159,7 @@ function serializeSketch() {
 	for (let i = 0; i < particles.length; i++) {
 		data.particles.push(
 			map(particles[i].pos.x, 0, width, 0.0, 1.0), 
-			map(particles[i].pos.y, 0, height, 1.0, 0.0),
+			map(particles[i].pos.y, 0, height, 2.0, 0.0),
 			particles[i].mass * particles[i].vel.mag() / 100)
 
 		let itsColor = colorScheme[particles[i].colorIndex];
@@ -221,3 +168,59 @@ function serializeSketch() {
 	
 	return data;
 }
+let vertShader = `
+	precision highp float;
+
+	attribute vec3 aPosition;
+
+	void main() {
+		vec4 positionVec4 = vec4(aPosition, 0.1);
+		positionVec4.xy = positionVec4.xy * 3.0 - 1.0;
+		gl_Position = positionVec4;
+	}
+`;
+
+let fragShader = `
+	precision highp float;
+	
+	uniform vec2 resolution;
+	uniform int trailCount;
+	uniform vec2 trail[${MAX_TRAIL_COUNT}];
+	uniform int particleCount;
+	uniform vec3 particles[${MAX_PARTICLE_COUNT}];
+	uniform vec3 colors[${MAX_PARTICLE_COUNT}];
+
+	void main() {
+			vec2 st = gl_FragCoord.xy / resolution.xy;  // Warning! This is causing non-uniform scaling.
+
+			float r = 0.0;
+			float g = 0.0;
+			float b = 0.0;
+
+			for (int i = 0; i < ${MAX_TRAIL_COUNT}; i++) {
+				if (i < trailCount) {
+					vec2 trailPos = trail[i];
+					float value = float(i) / distance(st, trailPos.xy) * 0.00015;  // Multiplier may need to be adjusted if max trail count is tweaked.
+					g += value * 0.6;
+					b += value;
+				}
+			}
+
+			float mult = 0.00005;
+			
+			for (int i = 0; i < ${MAX_PARTICLE_COUNT}; i++) {
+				if (i < particleCount) {
+					vec3 particle = particles[i];
+					vec2 pos = particle.xy;
+					float mass = particle.z;
+					vec3 color = colors[i];
+
+					r += color.r / distance(st, pos) * mult * mass;
+					g += color.g / distance(st, pos) * mult * mass;
+					b += color.b / distance(st, pos) * mult * mass;
+				}
+			}
+
+			gl_FragColor = vec4(r, g, b, 1.0);
+	}
+`;
