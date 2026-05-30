@@ -4,7 +4,22 @@
 // into something new
 // =============================================
 
+// ! sketch 1 
+let nodeArray = [];
+let linkArray = [];
+const cutHistory = [];
+
+const gridCount = 35;
+const friction = 0.99;
+const forceMultiplier = 0.25;
+const knifeRange = 25;
+const speedLimit = 8;
+
 function setup() {
+  const m = min(windowWidth, windowHeight);
+  createCanvas(m, m);
+  nodeArray = createNodes();
+  linkArray = createLinks(nodeArray);
   pixelDensity(5);
 	
   let canvas = createCanvas(
@@ -14,7 +29,7 @@ function setup() {
 	
 	canvas.canvas.oncontextmenu = () => true;  // Removes right-click menu.
 	noCursor();
-	
+
 	shaderTexture = createGraphics(width, height, WEBGL);
 	shaderTexture.noStroke();
 }
