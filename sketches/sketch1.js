@@ -106,7 +106,7 @@ function createLinks(nodes) {
 function draw() {
   background("white");
   stroke("black");
-  fill("white");
+  fill("pink");
   rectMode(CENTER);
 
   linkArray.forEach((link) => link.update());
