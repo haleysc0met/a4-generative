@@ -175,8 +175,8 @@ const link = function (node1, node2) {
 function draw() {
   background(0);
   // your combined code here
-  background("yellow");
-  stroke("black");
+  background("pink");
+  stroke("green");
   fill("pink");
   rectMode(CENTER);
 
