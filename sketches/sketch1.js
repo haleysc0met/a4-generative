@@ -104,7 +104,7 @@ function createLinks(nodes) {
 }
 
 function draw() {
-  background("white");
+  background("yellow");
   stroke("black");
   fill("pink");
   rectMode(CENTER);
