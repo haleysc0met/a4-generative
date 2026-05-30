@@ -5,8 +5,20 @@
 // =============================================
 
 function setup() {
-  createCanvas(800, 500);
+  pixelDensity(5);
+	
+  let canvas = createCanvas(
+		min(windowWidth, windowHeight), 
+		min(windowWidth, windowHeight), 
+		WEBGL);
+	
+	canvas.canvas.oncontextmenu = () => true;  // Removes right-click menu.
+	noCursor();
+	
+	shaderTexture = createGraphics(width, height, WEBGL);
+	shaderTexture.noStroke();
 }
+
 // ! sketch 1 nodes
 function createNodes() {
   const nodes = [];
@@ -54,6 +66,13 @@ function Particle(x, y, vx, vy) {
 		this.pos.add(this.vel);
 	}
 }
+
+// ? sketch 2 functions 
+function preload() {
+	theShader = new p5.Shader(this.renderer, vertShader, fragShader);
+}
+
+
 const MAX_PARTICLE_COUNT = 70;
 const MAX_TRAIL_COUNT = 30;
 
