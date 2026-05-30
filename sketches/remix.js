@@ -31,7 +31,11 @@ function preload() {
 //   createCanvas(800, 500);
 // }
 function setup() {
-	pixelDensity(5);
+  const m = min(windowWidth, windowHeight);
+  createCanvas(m, m);
+  nodeArray = createNodes();
+  linkArray = createLinks(nodeArray);
+	pixelDensity(10);
 	
   let canvas = createCanvas(
 		min(windowWidth, windowHeight), 
