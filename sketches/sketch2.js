@@ -6,7 +6,7 @@ function Particle(x, y, vx, vy) {
 	this.pos = new p5.Vector(x, y);
 	this.vel = new p5.Vector(vx, vy);
 	this.vel.mult(random(10));
-	this.vel.rotate(radians(random(-25, 25)));
+	this.vel.rotate(radians(random(-30, 25)));
 	this.mass = random(1, 20);
 	this.airDrag = random(0.92, 0.98);
 	this.colorIndex = int(random(colorScheme.length));
@@ -48,7 +48,7 @@ function preload() {
 }
 
 function setup() {
-	pixelDensity(1);
+	pixelDensity(5);
 	
   let canvas = createCanvas(
 		min(windowWidth, windowHeight), 
