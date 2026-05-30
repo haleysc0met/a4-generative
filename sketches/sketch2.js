@@ -55,7 +55,7 @@ function setup() {
 		min(windowWidth, windowHeight), 
 		WEBGL);
 	
-	canvas.canvas.oncontextmenu = () => false;  // Removes right-click menu.
+	canvas.canvas.oncontextmenu = () => true;  // Removes right-click menu.
 	noCursor();
 	
 	shaderTexture = createGraphics(width, height, WEBGL);
