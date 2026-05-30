@@ -7,7 +7,7 @@ let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
-const gridCount = 100;
+const gridCount = 35;
 const friction = 0.99;
 const forceMultiplier = 0.25;
 const knifeRange = 25;
@@ -16,7 +16,7 @@ const speedLimit = 8;
 const MAX_PARTICLE_COUNT = 70;
 const MAX_TRAIL_COUNT = 30;
 
-var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
+var colorScheme = ["#ff0080", "#f4ff7d", "#D8690F", "#00ff33", "#1908ff"];
 var shaded = false;
 var theShader;
 var shaderTexture;
