@@ -13,7 +13,7 @@ const forceMultiplier = 0.25;
 const knifeRange = 25;
 const speedLimit = 8;
 
-const MAX_PARTICLE_COUNT = 70;
+const MAX_PARTICLE_COUNT = 100;
 const MAX_TRAIL_COUNT = 30;
 
 var colorScheme = ["#ff0080", "#f4ff7d", "#D8690F", "#00ff33", "#1908ff"];
