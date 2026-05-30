@@ -35,7 +35,7 @@ function setup() {
   createCanvas(m, m);
   nodeArray = createNodes();
   linkArray = createLinks(nodeArray);
-	pixelDensity(10);
+	// pixelDensity(10);
 	
   let canvas = createCanvas(
 		min(windowWidth, windowHeight), 
