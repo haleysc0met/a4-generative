@@ -12,9 +12,21 @@ const friction = 0.99;
 const forceMultiplier = 0.25;
 const knifeRange = 25;
 const speedLimit = 8;
+
+const MAX_PARTICLE_COUNT = 70;
+const MAX_TRAIL_COUNT = 30;
+
+var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
+var shaded = false;
+var theShader;
+var shaderTexture;
+var trail = [];
+var particles = [];
+
 function setup() {
   createCanvas(800, 500);
 }
+
 // ! sketch 1 nodes
 function createNodes() {
   const nodes = [];
@@ -80,3 +92,82 @@ function draw() {
   if (keyIsPressed && (key == " " || key == "u" || key == "U")) undo();
  
 }
+
+function serializeSketch() {
+	data = {"trails": [], "particles": [], "colors": []};
+	
+	for (let i = 0; i < trail.length; i++) {
+		data.trails.push(
+			map(trail[i][0], 0, width, 0.0, 1.0),
+			map(trail[i][1], 0, height, 1.0, 0.0));
+	}
+	
+	for (let i = 0; i < particles.length; i++) {
+		data.particles.push(
+			map(particles[i].pos.x, 0, width, 0.0, 1.0), 
+			map(particles[i].pos.y, 0, height, 2.0, 0.0),
+			particles[i].mass * particles[i].vel.mag() / 100)
+
+		let itsColor = colorScheme[particles[i].colorIndex];
+		data.colors.push(red(itsColor), green(itsColor), blue(itsColor));
+	}
+	
+	return data;
+}
+// ? sketch 2 shader
+let vertShader = `
+	precision highp float;
+
+	attribute vec3 aPosition;
+
+	void main() {
+		vec4 positionVec4 = vec4(aPosition, 0.1);
+		positionVec4.xy = positionVec4.xy * 3.0 - 1.0;
+		gl_Position = positionVec4;
+	}
+`;
+
+let fragShader = `
+	precision highp float;
+	
+	uniform vec2 resolution;
+	uniform int trailCount;
+	uniform vec2 trail[${MAX_TRAIL_COUNT}];
+	uniform int particleCount;
+	uniform vec3 particles[${MAX_PARTICLE_COUNT}];
+	uniform vec3 colors[${MAX_PARTICLE_COUNT}];
+
+	void main() {
+			vec2 st = gl_FragCoord.xy / resolution.xy;  // Warning! This is causing non-uniform scaling.
+
+			float r = 0.0;
+			float g = 0.0;
+			float b = 0.0;
+
+			for (int i = 0; i < ${MAX_TRAIL_COUNT}; i++) {
+				if (i < trailCount) {
+					vec2 trailPos = trail[i];
+					float value = float(i) / distance(st, trailPos.xy) * 0.00015;  // Multiplier may need to be adjusted if max trail count is tweaked.
+					g += value * 0.6;
+					b += value;
+				}
+			}
+
+			float mult = 0.00005;
+			
+			for (int i = 0; i < ${MAX_PARTICLE_COUNT}; i++) {
+				if (i < particleCount) {
+					vec3 particle = particles[i];
+					vec2 pos = particle.xy;
+					float mass = particle.z;
+					vec3 color = colors[i];
+
+					r += color.r / distance(st, pos) * mult * mass;
+					g += color.g / distance(st, pos) * mult * mass;
+					b += color.b / distance(st, pos) * mult * mass;
+				}
+			}
+
+			gl_FragColor = vec4(r, g, b, 1.0);
+	}
+`;
