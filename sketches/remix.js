@@ -17,7 +17,7 @@ const MAX_PARTICLE_COUNT = 70;
 const MAX_TRAIL_COUNT = 30;
 
 var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
-var shaded = false;
+var shaded = true;
 var theShader;
 var shaderTexture;
 var trail = [];
