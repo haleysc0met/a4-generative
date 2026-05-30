@@ -3,20 +3,14 @@
 // Paste your source sketch code here and start hacking
 // =============================================
 
-function setup() {
-  createCanvas(800, 500);
-}
-
-function draw() {
-  background(220);
-  let nodeArray = [];
+let nodeArray = [];
 let linkArray = [];
 const cutHistory = [];
 
-const gridCount = 40;
+const gridCount = 35;
 const friction = 0.99;
 const forceMultiplier = 0.25;
-const knifeRange = 10;
+const knifeRange = 25;
 const speedLimit = 8;
 
 const node = function (x, y, pinned) {
@@ -55,8 +49,19 @@ const link = function (node1, node2) {
     );
 
   this.update = () => {
+
+     // Set the noise level and scale.
+  let noiseLevel = 50;
+  let noiseScale = 0.00;
+
+  // Scale the input coordinate.
+  let x = frameCount;
+  let nx = noiseScale * x;
+
+  // Compute the noise value.
+  let y = noiseLevel * noise(nx);
     const difference = node2.pos.copy().sub(node1.pos);
-    this.node1.pinned || this.node1.force.add(difference);
+    this.node1.pinned || this.node1.force.add(y);
     this.node2.pinned || this.node2.force.sub(difference);
   };
 };
@@ -99,9 +104,9 @@ function createLinks(nodes) {
 }
 
 function draw() {
-  background("white");
+  background("yellow");
   stroke("black");
-  fill("white");
+  fill("pink");
   rectMode(CENTER);
 
   linkArray.forEach((link) => link.update());
@@ -111,6 +116,7 @@ function draw() {
   nodeArray.forEach((node) => node.show());
 
   if (keyIsPressed && (key == " " || key == "u" || key == "U")) undo();
+ 
 }
 
 function undo() {
@@ -131,6 +137,4 @@ function mouseDragged() {
     cutHistory.push(link);
     return false;
   });
-}
-
 }
