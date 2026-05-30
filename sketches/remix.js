@@ -54,6 +54,16 @@ function Particle(x, y, vx, vy) {
 		this.pos.add(this.vel);
 	}
 }
+const MAX_PARTICLE_COUNT = 70;
+const MAX_TRAIL_COUNT = 30;
+
+var colorScheme = ["#E69F66", "#DF843A", "#D8690F", "#B1560D", "#8A430A"];
+var shaded = false;
+var theShader;
+var shaderTexture;
+var trail = [];
+var particles = [];
+
 
 function draw() {
   background(220);
@@ -72,3 +82,26 @@ function draw() {
   if (keyIsPressed && (key == " " || key == "u" || key == "U")) undo();
  
 }
+
+let x = 30 * cos(frameCount * 0.1) + 50;
+  let y = 10 * sin(frameCount * 0.2) + 50;
+
+  // Draw the point.
+  point(x, y);
+	
+	// Trim end of trail.
+	trail.push([mouseX, mouseY]);
+	
+	let removeCount = 1;
+	if (mouseIsPressed && mouseButton == CENTER) {
+		removeCount++;
+	}
+  for (let i = 0; i < removeCount; i++) {
+		if (trail.length == 0) {
+			break;
+		}
+		
+		if (mouseIsPressed || trail.length > MAX_TRAIL_COUNT) {
+			trail.splice(0, 1);
+		}
+	}
