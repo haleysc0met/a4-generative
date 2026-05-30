@@ -176,7 +176,7 @@ function draw() {
   background(0);
   // your combined code here
   background("pink");
-  stroke("green");
+  stroke("#ff0080");
   fill("pink");
   rectMode(CENTER);
 
