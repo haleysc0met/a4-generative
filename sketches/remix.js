@@ -3,7 +3,15 @@
 // This is where sketch1 and sketch2 come together
 // into something new
 // =============================================
+let nodeArray = [];
+let linkArray = [];
+const cutHistory = [];
 
+const gridCount = 35;
+const friction = 0.99;
+const forceMultiplier = 0.25;
+const knifeRange = 25;
+const speedLimit = 8;
 function setup() {
   createCanvas(800, 500);
 }
